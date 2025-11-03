@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Progress</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script>
+    function toggleDetails() {
+      const d = document.getElementById("details");
+      d.style.display = (d.style.display === "none") ? "block" : "none";
+    }
+  </script>
+</head>
+<body>
+  <div class="container progress-container">
+    <h2>Your Progress</h2>
+
+    {% if categories %}
+      <ul class="progress-chart">
+        {% for cat, count in categories.items() %}
+          <li>{{ cat }} – {{ count }} completed</li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <div class="pending-message">No habits completed yet.</div>
+    {% endif %}
+
+    <button onclick="toggleDetails()" class="btn-secondary">Toggle Details</button>
+
+    <div id="details" style="display:none;">
+      <p>Additional graphs or breakdowns can appear here for more insight.</p>
+    </div>
+
+    <div class="button-row">
+      <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+    </div>
+  </div>
+</body>
+</html>

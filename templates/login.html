@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h2>Login</h2>
+    {% if error %}<div class="success-message" style="background-color:#f8d7da;color:#721c24;">{{ error }}</div>{% endif %}
+
+    <form method="POST">
+      <label for="username">Username:</label>
+      <input id="username" name="username" required>
+
+      <label for="password">Password:</label>
+      <input id="password" type="password" name="password" required>
+
+      <div class="button-row">
+        <button type="submit" class="btn-primary" title="Log in to your account">Login</button>
+        <a href="{{ url_for('create_account') }}" class="btn btn-secondary">Create Account</a>
+      </div>
+    </form>
+  </div>
+</body>
+</html>

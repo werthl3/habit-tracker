@@ -1,0 +1,311 @@
+/* ==============================
+   GENERAL LAYOUT
+   ============================== */
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background-color: #f4f7f6;
+  color: #1f2d2e;
+  margin: 0;
+  padding: 0;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.container {
+  width: 85%;
+  max-width: 900px;
+  margin: 40px auto;
+  background-color: #ffffff;
+  padding: 30px 40px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+h1, h2, h3 {
+  text-align: center;
+  color: #2e4a4d;
+}
+
+ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f0f8f7;
+  margin-bottom: 10px;
+  padding: 10px 15px;
+  border-radius: 8px;
+  border-left: 5px solid #4b8fb3;
+}
+
+li.completed {
+  background: #e2f1e7;
+  text-decoration: line-through;
+}
+
+/* ==============================
+   BUTTONS
+   ============================== */
+.btn {
+  background-color: #4b8fb3;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 15px;
+  transition: background-color 0.2s ease;
+}
+
+.btn:hover {
+  background-color: #3b7594;
+}
+
+.btn-secondary {
+  background-color: #81c784;
+}
+
+.btn-secondary:hover {
+  background-color: #66bb6a;
+}
+
+.btn-danger {
+  background-color: #e57373;
+}
+
+.btn-danger:hover {
+  background-color: #d32f2f;
+}
+
+.button-row {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+/* ==============================
+   FORMS
+   ============================== */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+label {
+  font-weight: 600;
+  color: #2e4a4d;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="date"],
+select {
+  padding: 8px;
+  border: 1px solid #b7c8c7;
+  border-radius: 5px;
+  font-size: 15px;
+  transition: border-color 0.2s ease;
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: #4b8fb3;
+}
+
+/* ==============================
+   HABIT LIST LAYOUT
+   ============================== */
+.habit-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.habit-actions {
+  display: flex;
+  gap: 8px;
+}
+
+input[type="checkbox"] {
+  transform: scale(1.2);
+  accent-color: #4b8fb3;
+}
+
+/* ==============================
+   PROGRESS PAGE
+   ============================== */
+.progress-container {
+  text-align: center;
+  padding: 20px;
+}
+
+.progress-chart {
+  width: 100%;
+  max-width: 600px;
+  margin: 20px auto;
+  background: #eaf5f6;
+  border-radius: 8px;
+  padding: 15px;
+  border: 1px solid #d0e3e5;
+}
+
+/* ==============================
+   SETTINGS PAGE
+   ============================== */
+.settings-option {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f0f8f7;
+  padding: 12px 15px;
+  border-radius: 8px;
+  margin: 10px 0;
+  border-left: 5px solid #4b8fb3;
+}
+
+/* Toggle switch */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 50px;
+  height: 26px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: #ccc;
+  transition: 0.4s;
+  border-radius: 26px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 20px; width: 20px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: 0.4s;
+  border-radius: 50%;
+}
+
+input:checked + .slider {
+  background-color: #4b8fb3;
+}
+
+input:checked + .slider:before {
+  transform: translateX(24px);
+}
+
+/* ==============================
+   ALERT POPUPS
+   ============================== */
+.success-message {
+  background-color: #dff0d8;
+  color: #2f4f2f;
+  border: 1px solid #a5d6a7;
+  border-radius: 6px;
+  padding: 10px;
+  margin-bottom: 15px;
+  font-size: 0.9em;
+  text-align: center;
+  animation: fadein 0.5s;
+}
+
+@keyframes fadein {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==============================
+   DARK MODE
+   ============================== */
+body.dark-mode {
+  background-color: #1e2a2f;
+  color: #dbe3e3;
+}
+
+body.dark-mode .container {
+  background-color: #2a3a3b;
+  box-shadow: 0 0 12px rgba(0,0,0,0.4);
+}
+
+body.dark-mode li {
+  background-color: #324648;
+  color: #dbe3e3;
+}
+
+body.dark-mode .btn {
+  background-color: #3a92b3;
+}
+
+body.dark-mode .btn:hover {
+  background-color: #2e7d9c;
+}
+
+body.dark-mode .btn-secondary {
+  background-color: #66bb6a;
+}
+
+body.dark-mode .btn-danger {
+  background-color: #d96464;
+}
+
+body.dark-mode .settings-option {
+  background-color: #324648;
+  border-left-color: #3a92b3;
+}
+
+body.dark-mode .progress-chart {
+  background-color: #324648;
+  border-color: #3a92b3;
+}
+
+
+/* ==============================
+   PROGRESS PAGE ENHANCEMENTS
+   ============================== */
+.pending-message {
+  background-color: #fff3cd;
+  border: 1px solid #ffeeba;
+  color: #856404;
+  padding: 10px;
+  border-radius: 6px;
+  margin-bottom: 15px;
+  text-align: center;
+  font-size: 14px;
+}
+
+body.dark-mode .pending-message {
+  background-color: #4b3f2f;
+  border-color: #705f3b;
+  color: #f6e5b2;
+}
+
+.btn-primary {
+  background-color: #4b8fb3;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-primary:hover {
+  background-color: #357693;
+}
+

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>{% if habit %}Edit Habit{% else %}Add Habit{% endif %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h2>{% if habit %}Edit Habit{% else %}Add Habit{% endif %}</h2>
+
+    <form method="POST">
+      <label for="name">Habit Name:</label>
+      <input id="name" name="name" value="{{ habit.name if habit else '' }}" required>
+
+      <label for="category">Category:</label>
+      <select id="category" name="category" required>
+        <option value="" disabled {% if not habit %}selected{% endif %}>-- Select Category --</option>
+        <option value="Health" {% if habit and habit.category == 'Health' %}selected{% endif %}>Health</option>
+        <option value="Fitness" {% if habit and habit.category == 'Fitness' %}selected{% endif %}>Fitness</option>
+        <option value="Learning" {% if habit and habit.category == 'Learning' %}selected{% endif %}>Learning</option>
+        <option value="Productivity" {% if habit and habit.category == 'Productivity' %}selected{% endif %}>Productivity</option>
+        <option value="Wellness" {% if habit and habit.category == 'Wellness' %}selected{% endif %}>Wellness</option>
+        <option value="Mindfulness" {% if habit and habit.category == 'Mindfulness' %}selected{% endif %}>Mindfulness</option>
+        <option value="Finance" {% if habit and habit.category == 'Finance' %}selected{% endif %}>Finance</option>
+        <option value="Personal Growth" {% if habit and habit.category == 'Personal Growth' %}selected{% endif %}>Personal Growth</option>
+      </select>
+
+      <label for="date">Date:</label>
+      <input id="date" type="date" name="date" value="{{ habit.date if habit else '' }}" required>
+
+      <div class="button-row">
+        <button type="submit" class="btn-primary">{% if habit %}Update Habit{% else %}Add Habit{% endif %}</button>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+      </div>
+    </form>
+  </div>
+</body>
+</html>

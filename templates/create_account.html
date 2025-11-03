@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Create Account</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h2>Create Account</h2>
+    {% if error %}<div class="success-message" style="background-color:#f8d7da;color:#721c24;">{{ error }}</div>{% endif %}
+
+    <form method="POST">
+      <label for="username">Username:</label>
+      <input id="username" name="username" required>
+
+      <label for="password">Password:</label>
+      <input id="password" type="password" name="password" required>
+
+      <label for="confirm">Confirm Password:</label>
+      <input id="confirm" type="password" name="confirm" required>
+
+      <p style="font-size: 0.9em; color: #4b8fb3;">
+        Your credentials are used only to log in. No data is shared.
+      </p>
+
+      <div class="button-row">
+        <button type="submit" class="btn-primary">Create Account</button>
+        <a href="{{ url_for('login') }}" class="btn btn-secondary">Back to Login</a>
+      </div>
+    </form>
+  </div>
+</body>
+</html>
